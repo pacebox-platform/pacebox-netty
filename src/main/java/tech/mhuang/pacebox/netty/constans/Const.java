@@ -9,9 +9,9 @@ package tech.mhuang.pacebox.netty.constans;
  */
 public class Const {
 
-    public static final int m1 = 10000000;
-    public static final int a1 = 20000000;
-    public static final int c1 = 30000000;
+    public static final int M1 = 10000000;
+    public static final int A1 = 20000000;
+    public static final int C1 = 30000000;
 
     public final static int KEY = 123;
 
@@ -25,9 +25,9 @@ public class Const {
         if (0 == key) {
             key = 1;
         }
-        int mkey = m1;
+        int mkey = M1;
         while (idx < size) {
-            key = a1 * (key % mkey) + c1;
+            key = A1 * (key % mkey) + C1;
             buffer[idx++] ^= ((key >> 20) & 0xff);
         }
     }

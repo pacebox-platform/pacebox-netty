@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-netty</artifactId>
-    <version>1.0.1</version>
+    <version>1.0.2</version>
     <packaging>jar</packaging>
     <name>netty tool</name>
     <url>http://gitee.com/pacebox/pacebox-netty.git</url>
@@ -12,9 +12,9 @@
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
-        <pacebox.core.version>1.0.5</pacebox.core.version>
-        <lombok.version>1.18.10</lombok.version>
-        <netty-version>4.1.44.Final</netty-version>
+        <pacebox.core.version>1.0.10</pacebox.core.version>
+        <lombok.version>1.18.16</lombok.version>
+        <netty-version>4.1.48.Final</netty-version>
     </properties>
     <dependencies>
         <dependency>

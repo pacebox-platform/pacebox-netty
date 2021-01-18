@@ -64,12 +64,12 @@ public class ClientDecoder extends ByteToMessageDecoder {
         in.readBytes(header);
 
         BaseRespMessage baseMessage = new BaseRespMessage();
-        baseMessage.getHeader().setMsgId((int) TypeConvert.ByteArrayToLong(header, 0, 2));
-        baseMessage.getHeader().setMsgNo((int) TypeConvert.ByteArrayToLong(header, 2, 4));
-        baseMessage.getHeader().setMsgLength((int) TypeConvert.ByteArrayToLong(header, 6, 4));
+        baseMessage.getHeader().setMsgId((int) TypeConvert.byteArrayToLong(header, 0, 2));
+        baseMessage.getHeader().setMsgNo((int) TypeConvert.byteArrayToLong(header, 2, 4));
+        baseMessage.getHeader().setMsgLength((int) TypeConvert.byteArrayToLong(header, 6, 4));
         baseMessage.getHeader().setResult(header[10]);
-        baseMessage.getHeader().setCurrentkNum((int) TypeConvert.ByteArrayToLong(header, 11, 2));
-        baseMessage.getHeader().setTotalkNum((int) TypeConvert.ByteArrayToLong(header, 13, 2));
+        baseMessage.getHeader().setCurrentkNum((int) TypeConvert.byteArrayToLong(header, 11, 2));
+        baseMessage.getHeader().setTotalkNum((int) TypeConvert.byteArrayToLong(header, 13, 2));
 
         //消息体
         // 判断请求数据包数据是否到齐

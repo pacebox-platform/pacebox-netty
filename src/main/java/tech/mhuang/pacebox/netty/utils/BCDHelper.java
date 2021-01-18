@@ -16,14 +16,15 @@ public class BCDHelper {
      * @param str 压缩的字符串
      * @return BCD码
      */
-    public static byte[] StrToBCD(String str) {
+    public static byte[] strToBCD(String str) {
 
-        return StrToBCD(str, str.length());
+        return strToBCD(str, str.length());
     }
 
-    public static byte[] StrToBCD(String str, int numlen) {
-        if (numlen % 2 != 0)
+    public static byte[] strToBCD(String str, int numlen) {
+        if (numlen % 2 != 0){
             numlen++;
+        }
 
         while (str.length() < numlen) {
             str = "0" + str;
@@ -62,8 +63,9 @@ public class BCDHelper {
 
     }
 
-    public static String FStrLen(String str, int len) {
-        if (str.length() < len) {// String.format("%04X", Sdd & 0xFFFF);
+    public static String fstrLen(String str, int len) {
+        if (str.length() < len) {
+            // String.format("%04X", Sdd & 0xFFFF);
             str = "0" + str;
         }
         return str;
@@ -98,12 +100,12 @@ public class BCDHelper {
 
     }
 
-    public static String BytesToHexString(byte[] bts) {
-        return BytesToHexString(bts, 0, bts.length);
+    public static String bytesToHexString(byte[] bts) {
+        return bytesToHexString(bts, 0, bts.length);
     }
 
 
-    public static String BytesToHexString(byte[] bts, int offset, int count) {
+    public static String bytesToHexString(byte[] bts, int offset, int count) {
         StringBuilder sb = new StringBuilder(bts.length * 2);
         for (int i = 0; i < count; i++) {
             sb.append(Integer.toHexString(bts[i + offset]));
@@ -111,13 +113,13 @@ public class BCDHelper {
         return sb.toString();
     }
 
-    public static int BoolToByte(boolean bl) {
+    public static int boolToByte(boolean bl) {
 
         return bl ? 1 : 0 << 0;
     }
 
 
-    public static byte[] encode_ret_bytes(String str) throws UnsupportedEncodingException {
+    public static byte[] encodeRetBytes(String str) throws UnsupportedEncodingException {
         //根据默认编码获取字节数组
         byte[] bytes = str.getBytes("gbk");
         return bytes;

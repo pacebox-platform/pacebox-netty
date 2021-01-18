@@ -27,17 +27,17 @@ public class ServerEncoder extends MessageToByteEncoder<BaseRespMessage> {
         out.writeByte(FLAG);
         //返回消息
         //版本号
-        out.writeBytes(TypeConvert.LongToByteArray(header.getMsgId(), 2));
+        out.writeBytes(TypeConvert.longToByteArray(header.getMsgId(), 2));
         //消息长度
-        out.writeBytes(TypeConvert.LongToByteArray(header.getMsgNo(), 4));
+        out.writeBytes(TypeConvert.longToByteArray(header.getMsgNo(), 4));
         //消息长度
-        out.writeBytes(TypeConvert.LongToByteArray(header.getMsgLength(), 4));
+        out.writeBytes(TypeConvert.longToByteArray(header.getMsgLength(), 4));
         //消息ID
-        out.writeBytes(TypeConvert.LongToByteArray(header.getResult(), 1));
+        out.writeBytes(TypeConvert.longToByteArray(header.getResult(), 1));
         //当前包
-        out.writeBytes(TypeConvert.LongToByteArray(header.getCurrentkNum(), 2));
+        out.writeBytes(TypeConvert.longToByteArray(header.getCurrentkNum(), 2));
         //总
-        out.writeBytes(TypeConvert.LongToByteArray(header.getTotalkNum(), 2));
+        out.writeBytes(TypeConvert.longToByteArray(header.getTotalkNum(), 2));
         byte[] data = msg.getBody();
         if (msg.getBody() != null) {
             //数据加密

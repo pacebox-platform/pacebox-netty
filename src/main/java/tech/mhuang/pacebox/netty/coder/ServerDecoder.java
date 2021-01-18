@@ -68,14 +68,14 @@ public class ServerDecoder extends ByteToMessageDecoder {
         in.readBytes(header);
 
         BaseMessage baseMessage = new BaseMessage();
-        baseMessage.getHeader().setVersion((int) TypeConvert.ByteArrayToLong(header, 0, 2));
-        baseMessage.getHeader().setMsgId((int) TypeConvert.ByteArrayToLong(header, 2, 2));
-        baseMessage.getHeader().setMsgNo((int) TypeConvert.ByteArrayToLong(header, 4, 8));
-        baseMessage.getHeader().setMsgLength((int) TypeConvert.ByteArrayToLong(header, 12, 4));
-        baseMessage.getHeader().setEncryptType((int) TypeConvert.ByteArrayToLong(header, 16, 1));
-        baseMessage.getHeader().setEncryptValue((int) TypeConvert.ByteArrayToLong(header, 17, 1));
-        baseMessage.getHeader().setCurrentkNum((int) TypeConvert.ByteArrayToLong(header, 18, 2));
-        baseMessage.getHeader().setTotalkNum((int) TypeConvert.ByteArrayToLong(header, 20, 2));
+        baseMessage.getHeader().setVersion((int) TypeConvert.byteArrayToLong(header, 0, 2));
+        baseMessage.getHeader().setMsgId((int) TypeConvert.byteArrayToLong(header, 2, 2));
+        baseMessage.getHeader().setMsgNo((int) TypeConvert.byteArrayToLong(header, 4, 8));
+        baseMessage.getHeader().setMsgLength((int) TypeConvert.byteArrayToLong(header, 12, 4));
+        baseMessage.getHeader().setEncryptType((int) TypeConvert.byteArrayToLong(header, 16, 1));
+        baseMessage.getHeader().setEncryptValue((int) TypeConvert.byteArrayToLong(header, 17, 1));
+        baseMessage.getHeader().setCurrentkNum((int) TypeConvert.byteArrayToLong(header, 18, 2));
+        baseMessage.getHeader().setTotalkNum((int) TypeConvert.byteArrayToLong(header, 20, 2));
 
 
         //消息体

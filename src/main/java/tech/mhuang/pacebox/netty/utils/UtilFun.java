@@ -31,14 +31,16 @@ public class UtilFun {
         for (int nPos = nStart; nPos <= (nEnd + 1) - nToFindLen; nPos++) {
             boolean bFind = true;
             for (int i = 0; i < nToFindLen; i++) {
-                if (bSource[nPos + i] == bToFind[i])
+                if (bSource[nPos + i] == bToFind[i]) {
                     continue;
+                }
                 bFind = false;
                 break;
             }
 
-            if (bFind)
+            if (bFind) {
                 return nPos;
+            }
         }
 
         return -1;
