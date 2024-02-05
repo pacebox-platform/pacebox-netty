@@ -15,15 +15,14 @@ class CacheKey {
 
     @Override
     public boolean equals(Object obj) {
-        Boolean checkEqs = Boolean.FALSE;
+        boolean checkEqs = Boolean.FALSE;
         if (this == obj) {
             checkEqs = Boolean.TRUE;
-        } else if (obj instanceof CacheKey) {
-            CacheKey cacheKey = (CacheKey) obj;
+        } else if (obj instanceof CacheKey cacheKey) {
             checkEqs = channelId.equals(cacheKey.channelId) &&
                     msgId == cacheKey.msgId;
         }
-        return checkEqs.booleanValue();
+        return checkEqs;
     }
 
     @Override

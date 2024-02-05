@@ -8,7 +8,6 @@ package tech.mhuang.pacebox.netty.server;
  */
 public interface MyNettyServer {
 
-    public void bind();
-
-    public void bind(int port);
+    void bind();
+    void bind(int port);
 }

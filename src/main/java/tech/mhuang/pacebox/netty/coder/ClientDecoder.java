@@ -23,7 +23,7 @@ public class ClientDecoder extends ByteToMessageDecoder {
     private final static byte FLAG = (byte) (0x7C & 0xFF);
 
     @Override
-    protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) throws Exception {
+    protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) {
         if (in.readableBytes() < HEAD_LENGTH) {
             return;
         }

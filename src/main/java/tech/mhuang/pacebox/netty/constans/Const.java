@@ -25,10 +25,9 @@ public class Const {
         if (0 == key) {
             key = 1;
         }
-        int mkey = M1;
         while (idx < size) {
-            key = A1 * (key % mkey) + C1;
-            buffer[idx++] ^= ((key >> 20) & 0xff);
+            key = A1 * (key % M1) + C1;
+            buffer[idx++] ^= (byte) ((key >> 20) & 0xff);
         }
     }
 

@@ -14,7 +14,7 @@ public class UtilFun {
     public UtilFun() {
     }
 
-    public static boolean memcmp(byte b1[], byte b2[], int nCmpLen) {
+    public static boolean memcmp(byte[] b1, byte[] b2, int nCmpLen) {
         if (nCmpLen > b1.length || nCmpLen > b2.length) {
             return false;
         }
@@ -27,7 +27,7 @@ public class UtilFun {
         return true;
     }
 
-    public static int memfind(byte bSource[], byte bToFind[], int nStart, int nEnd, int nToFindLen) {
+    public static int memfind(byte[] bSource, byte[] bToFind, int nStart, int nEnd, int nToFindLen) {
         for (int nPos = nStart; nPos <= (nEnd + 1) - nToFindLen; nPos++) {
             boolean bFind = true;
             for (int i = 0; i < nToFindLen; i++) {
@@ -46,31 +46,29 @@ public class UtilFun {
         return -1;
     }
 
-    public static boolean memcpy(byte b1[], byte b2[], int nCopyLen) {
+    public static boolean memcpy(byte[] b1, byte[] b2, int nCopyLen) {
         return memcpy(b1, 0, b2, 0, nCopyLen);
     }
 
-    public static boolean memcpy(byte b1[], int nb1Pos, byte b2[], int nb2Pos, int nCopyLen) {
+    public static boolean memcpy(byte[] b1, int nb1Pos, byte[] b2, int nb2Pos, int nCopyLen) {
         if (nCopyLen > b1.length || nCopyLen > b2.length) {
             return false;
         }
-        for (int i = 0; i < nCopyLen; i++) {
-            b1[i + nb1Pos] = b2[i + nb2Pos];
-        }
+        if (nCopyLen >= 0) System.arraycopy(b2, nb2Pos, b1, nb1Pos, nCopyLen);
         return true;
     }
 
-    public static void Memset(byte b1[], int nPos, byte bValue, int nLen) {
+    public static void Memset(byte[] b1, int nPos, byte bValue, int nLen) {
         for (int i = 0; i < nLen; i++) {
             b1[nPos + i] = bValue;
         }
     }
 
-    public static String ByteArrayToString(byte b1[], int nBeginPos, int nLen) {
+    public static String ByteArrayToString(byte[] b1, int nBeginPos, int nLen) {
         return ByteArrayToString(b1, nBeginPos, nLen, "GBK");
     }
 
-    public static String ByteArrayToString(byte b1[], int nBeginPos, int nLen, String sCharSet) {
+    public static String ByteArrayToString(byte[] b1, int nBeginPos, int nLen, String sCharSet) {
         try {
             String sRet = new String(b1, nBeginPos, nLen, sCharSet);
             int nIndex = sRet.indexOf('\0');
@@ -83,18 +81,17 @@ public class UtilFun {
     }
 
     public static String GetParameter(String vs_src, String vs_var_name) {
-        String sSaveSrc = vs_src;
         vs_src.toLowerCase();
         vs_var_name.toLowerCase();
-        String ls_var = (new StringBuilder(String.valueOf(vs_var_name))).append("=").toString();
-        int nBeginPos = vs_src.indexOf(ls_var, 0);
+        String ls_var = vs_var_name + "=";
+        int nBeginPos = vs_src.indexOf(ls_var);
         if (nBeginPos < 0)
             return null;
         int nEndPos = vs_src.indexOf("&", nBeginPos);
         if (nEndPos < 0)
-            return sSaveSrc.substring(nBeginPos + ls_var.length());
+            return vs_src.substring(nBeginPos + ls_var.length());
         else
-            return sSaveSrc.substring(nBeginPos + ls_var.length(), nEndPos);
+            return vs_src.substring(nBeginPos + ls_var.length(), nEndPos);
     }
 
     public static String toChinese(String strvalue) {
@@ -121,34 +118,34 @@ public class UtilFun {
 
     public static String getEnterLine(String strvalue) {
         for (int nPos = strvalue.indexOf('\r'); nPos > 0; nPos = strvalue.indexOf('\r'))
-            strvalue = (new StringBuilder(String.valueOf(strvalue.substring(0, nPos)))).append("<br>").append(strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1, strvalue.length())).toString();
+            strvalue = strvalue.substring(0, nPos) + "<br>" + (strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1));
 
         return strvalue;
     }
 
     public static String ChangeHtmlQuotSign(String strvalue) {
         for (int nPos = strvalue.indexOf('"'); nPos > 0; nPos = strvalue.indexOf('"'))
-            strvalue = (new StringBuilder(String.valueOf(strvalue.substring(0, nPos)))).append("&quot;").append(strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1, strvalue.length())).toString();
+            strvalue = strvalue.substring(0, nPos) + "&quot;" + (strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1));
 
         return strvalue;
     }
 
     public static String ChangeOracleChar39(String strvalue) {
         for (int nPos = strvalue.indexOf('\''); nPos > 0; nPos = strvalue.indexOf('\'', nPos + 2))
-            strvalue = (new StringBuilder(String.valueOf(strvalue.substring(0, nPos + 1)))).append("'").append(strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1, strvalue.length())).toString();
+            strvalue = strvalue.substring(0, nPos + 1) + "'" + (strvalue.length() <= nPos + 1 ? "" : strvalue.substring(nPos + 1));
 
         return strvalue;
     }
 
     public static String GetNameFromPath(String sPath, String sRootChar) {
         int nIndex = sPath.lastIndexOf(sRootChar);
-        return sPath.substring(nIndex + 1, sPath.length());
+        return sPath.substring(nIndex + 1);
     }
 
     public static String Format(double dValue, String sFormat) {
         DecimalFormat dFomt = new DecimalFormat();
         dFomt.applyLocalizedPattern(sFormat);
-        return new String(dFomt.format(dValue));
+        return dFomt.format(dValue);
     }
 
     public static String Format(Date dDate, String sFormat) {
@@ -157,7 +154,7 @@ public class UtilFun {
     }
 
     public static String native2ascii(String str) {
-        StringBuffer sb = new StringBuffer(1000);
+        StringBuilder sb = new StringBuilder(1000);
         sb.setLength(0);
         for (int i = 0; i < str.length(); i++) {
             char c = str.charAt(i);
@@ -181,12 +178,12 @@ public class UtilFun {
         return new String(sb);
     }
 
-    public static String bytesToHexString(byte src[]) {
-        StringBuilder stringBuilder = new StringBuilder("");
-        if (src == null || src.length <= 0)
+    public static String bytesToHexString(byte[] src) {
+        StringBuilder stringBuilder = new StringBuilder();
+        if (src == null || src.length == 0)
             return null;
-        for (int i = 0; i < src.length; i++) {
-            int v = src[i] & 0xff;
+        for (byte b : src) {
+            int v = b & 0xff;
             String hv = Integer.toHexString(v);
             if (hv.length() < 2)
                 stringBuilder.append(0);

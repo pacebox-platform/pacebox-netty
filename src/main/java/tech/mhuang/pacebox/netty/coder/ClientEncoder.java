@@ -18,8 +18,6 @@ import tech.mhuang.pacebox.netty.vo.HeaderReqStruct;
 @ChannelHandler.Sharable
 public class ClientEncoder extends MessageToByteEncoder<BaseMessage> {
 
-    private static byte FLAG = (byte) (0x7C & 0xff);
-
     @Override
     protected void encode(ChannelHandlerContext ctx, BaseMessage msg, ByteBuf out) throws Exception {
         if (msg == null || msg.getHeader() == null) {
@@ -28,6 +26,7 @@ public class ClientEncoder extends MessageToByteEncoder<BaseMessage> {
         HeaderReqStruct header = msg.getHeader();
 
         //标识头
+        byte FLAG = (byte) (0x7C & 0xff);
         out.writeByte(FLAG);
 
         //消息头

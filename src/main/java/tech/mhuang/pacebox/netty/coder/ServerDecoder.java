@@ -26,7 +26,7 @@ public class ServerDecoder extends ByteToMessageDecoder {
     private final static int HEAD_LENGTH = 22;
 
     @Override
-    protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) throws Exception {
+    protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) {
 
         if (in.readableBytes() < HEAD_LENGTH) {
             return;
@@ -132,7 +132,6 @@ public class ServerDecoder extends ByteToMessageDecoder {
                 //不是第一包。并且缓存没有数据。属于异常包
             } else if (cacheValue == null) {
                 in.skipBytes(in.readableBytes());
-                return;
                 //最后包
             } else if (baseMessage.getHeader().getCurrentkNum() == baseMessage.getHeader().getTotalkNum()) {
                 if (cacheValue.getCrtCount() + 1 == baseMessage.getHeader().getTotalkNum()) {
@@ -146,7 +145,6 @@ public class ServerDecoder extends ByteToMessageDecoder {
                         baseMessage.getHeader().getCurrentkNum(), baseMessage.getHeader().getTotalkNum(), cacheValue.getData(), body);
             } else {
                 in.skipBytes(in.readableBytes());
-                return;
             }
         }
     }

@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class CacheData {
 
-    private static Map<CacheKey, CacheValue> cacheDataMap = new ConcurrentHashMap<>();
+    private static final Map<CacheKey, CacheValue> cacheDataMap = new ConcurrentHashMap<>();
 
     public static void add(String channelId, int msgId, int crtCount, int tlCount, byte[] data) {
         CacheKey cacheKey = new CacheKey(channelId, msgId);

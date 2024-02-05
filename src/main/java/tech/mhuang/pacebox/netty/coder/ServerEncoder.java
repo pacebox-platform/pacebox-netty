@@ -18,12 +18,11 @@ import tech.mhuang.pacebox.netty.vo.HeaderRespStruct;
 @ChannelHandler.Sharable
 public class ServerEncoder extends MessageToByteEncoder<BaseRespMessage> {
 
-    private static byte FLAG = (byte) (0x7C & 0xff);
-
     @Override
-    protected void encode(ChannelHandlerContext ctx, BaseRespMessage msg, ByteBuf out) throws Exception {
+    protected void encode(ChannelHandlerContext ctx, BaseRespMessage msg, ByteBuf out) {
         HeaderRespStruct header = msg.getHeader();
         //标识头
+        byte FLAG = (byte) (0x7C & 0xff);
         out.writeByte(FLAG);
         //返回消息
         //版本号

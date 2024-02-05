@@ -8,7 +8,7 @@ package tech.mhuang.pacebox.netty.client;
  */
 public interface MyNettyClient {
 
-    public void connect();
+    void connect();
 
-    public void connect(String host, int port);
+    void connect(String host, int port);
 }

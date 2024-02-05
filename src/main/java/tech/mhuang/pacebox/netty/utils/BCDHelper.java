@@ -26,17 +26,17 @@ public class BCDHelper {
             numlen++;
         }
 
-        while (str.length() < numlen) {
-            str = "0" + str;
+        StringBuilder strBuilder = new StringBuilder(str);
+        while (strBuilder.length() < numlen) {
+            strBuilder.insert(0, "0");
         }
+        str = strBuilder.toString();
 
         byte[] bStr = new byte[str.length() / 2];
         char[] cs = str.toCharArray();
-        int i = 0;
-        int iNum = 0;
+        int i, iNum = 0;
         for (i = 0; i < cs.length; i += 2) {
-
-            int iTemp = 0;
+            int iTemp;
             if (cs[i] >= '0' && cs[i] <= '9') {
                 iTemp = (cs[i] - '0') << 4;
             } else {
@@ -70,8 +70,6 @@ public class BCDHelper {
         }
         return str;
     }
-
-    private static String hexString = "0123456789ABCDEF";
 
     private static int hex2Dec(char ch) {
         if (ch == '0') return 0;
@@ -115,14 +113,13 @@ public class BCDHelper {
 
     public static int boolToByte(boolean bl) {
 
-        return bl ? 1 : 0 << 0;
+        return bl ? 1 : 0;
     }
 
 
     public static byte[] encodeRetBytes(String str) throws UnsupportedEncodingException {
         //根据默认编码获取字节数组
-        byte[] bytes = str.getBytes("gbk");
-        return bytes;
+        return str.getBytes("gbk");
     }
 
     public static String encode(String str) throws UnsupportedEncodingException {
@@ -130,17 +127,17 @@ public class BCDHelper {
         byte[] bytes = str.getBytes("gbk");
         StringBuilder sb = new StringBuilder(bytes.length * 2);
         //将字节数组中每个字节拆解成2位16进制整数
-        for (int i = 0; i < bytes.length; i++) {
-
-            sb.append(hexString.charAt((bytes[i] & 0xf0) >> 4));
-            sb.append(hexString.charAt((bytes[i] & 0x0f) >> 0));
+        for (byte aByte : bytes) {
+            String hexString = "0123456789ABCDEF";
+            sb.append(hexString.charAt((aByte & 0xf0) >> 4));
+            sb.append(hexString.charAt((aByte & 0x0f)));
         }
         return sb.toString();
     }
 
 
     public static String decode(String hexStr) {
-        if (null == hexStr || "".equals(hexStr) || (hexStr.length()) % 2 != 0) {
+        if (null == hexStr || hexStr.isEmpty() || (hexStr.length()) % 2 != 0) {
             return null;
         }
 
@@ -148,7 +145,7 @@ public class BCDHelper {
         byte[] bytes = new byte[byteLength];
 
 
-        int temp = 0;
+        int temp;
         for (int i = 0; i < byteLength; i++) {
             temp = hex2Dec(hexStr.charAt(2 * i)) * 16 + hex2Dec(hexStr.charAt(2 * i + 1));
             bytes[i] = (byte) (temp < 128 ? temp : temp - 256);
@@ -162,37 +159,37 @@ public class BCDHelper {
         int cmp = 0xF000;
         int i = 1;
         value &= 0xffff;//表明是WORD类型，过滤掉前面无用数据
-        String ret = "";
+        StringBuilder ret = new StringBuilder();
 
         while ((value & cmp) == 0) {
-            ret += "0";
+            ret.append("0");
             cmp >>= 4;
             i++;
             if (i > 4)
                 break;
         }
         if (i < 5) {
-            ret += Integer.toHexString(value);
+            ret.append(Integer.toHexString(value));
         }
-        return ret;
+        return ret.toString();
     }
 
     public static String dword2String(long value) {
         int cmp = 0xF0000000;
         int i = 1;
-        value &= 0xffffffff;//dword类型，过滤掉前面无用数据
-        String ret = "";
+        value &= 0xffffffffL;//dword类型，过滤掉前面无用数据
+        StringBuilder ret = new StringBuilder();
 
         while ((value & cmp) == 0) {
-            ret += "0";
+            ret.append("0");
             cmp >>= 4;
             i++;
             if (i > 8)
                 break;
         }
         if (i < 9) {
-            ret += Long.toHexString(value);
+            ret.append(Long.toHexString(value));
         }
-        return ret;
+        return ret.toString();
     }
 }
