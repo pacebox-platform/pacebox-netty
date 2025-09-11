@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.netty.model;
 
-import lombok.Data;
-
 import java.io.Serializable;
 
 /**
@@ -10,7 +8,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class Port implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -23,6 +20,14 @@ public class Port implements Serializable {
     }
 
     public Port(int port) {
+        this.port = port;
+    }
+
+    public int getPort() {
+        return port;
+    }
+
+    public void setPort(int port) {
         this.port = port;
     }
 }

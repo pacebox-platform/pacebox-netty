@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.netty.vo;
 
-import lombok.Getter;
-import lombok.Setter;
 
 import java.io.Serializable;
 
@@ -18,14 +16,12 @@ public class BaseMessage implements Serializable, BaseCheck {
     /**
      * 消息头
      */
-    @Setter
-    @Getter
+
     private HeaderReqStruct header = new HeaderReqStruct();
 
     /**
      * 消息体
      */
-    @Getter
     private byte[] body;
 
     public void setBody(byte[] body) {
@@ -39,5 +35,17 @@ public class BaseMessage implements Serializable, BaseCheck {
 
     public byte checkcode() {
         return checkcode(body);
+    }
+
+    public HeaderReqStruct getHeader() {
+        return header;
+    }
+
+    public void setHeader(HeaderReqStruct header) {
+        this.header = header;
+    }
+
+    public byte[] getBody() {
+        return body;
     }
 }

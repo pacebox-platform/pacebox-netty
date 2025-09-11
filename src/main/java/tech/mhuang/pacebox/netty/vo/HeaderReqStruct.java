@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.netty.vo;
 
-import lombok.Data;
-
 import java.io.Serializable;
 
 /**
@@ -10,7 +8,6 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.0.0
  */
-@Data
 public class HeaderReqStruct implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -67,5 +64,69 @@ public class HeaderReqStruct implements Serializable {
         this.msgId = msgId;
         this.msgLength = msgLength;
         this.msgNo = msgNo;
+    }
+
+    public int getVersion() {
+        return version;
+    }
+
+    public void setVersion(int version) {
+        this.version = version;
+    }
+
+    public int getMsgId() {
+        return msgId;
+    }
+
+    public void setMsgId(int msgId) {
+        this.msgId = msgId;
+    }
+
+    public int getMsgNo() {
+        return msgNo;
+    }
+
+    public void setMsgNo(int msgNo) {
+        this.msgNo = msgNo;
+    }
+
+    public int getMsgLength() {
+        return msgLength;
+    }
+
+    public void setMsgLength(int msgLength) {
+        this.msgLength = msgLength;
+    }
+
+    public int getEncryptType() {
+        return encryptType;
+    }
+
+    public void setEncryptType(int encryptType) {
+        this.encryptType = encryptType;
+    }
+
+    public int getEncryptValue() {
+        return encryptValue;
+    }
+
+    public void setEncryptValue(int encryptValue) {
+        this.encryptValue = encryptValue;
+    }
+
+    public int getCurrentkNum() {
+        return currentkNum;
+    }
+
+    public void setCurrentkNum(int currentkNum) {
+        this.currentkNum = currentkNum;
+    }
+
+    public int getTotalkNum() {
+        return totalkNum;
+    }
+
+    public void setTotalkNum(int totalkNum) {
+        this.totalkNum = totalkNum;
     }
 }

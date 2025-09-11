@@ -1,8 +1,5 @@
 package tech.mhuang.pacebox.netty.cache;
 
-import lombok.Data;
-
-@Data
 public class CacheValue {
     private int crtCount;//当前包数
     private int tlCount;//总包书
@@ -26,6 +23,30 @@ public class CacheValue {
     public CacheValue(int crtCount, int tlCount, byte[] data) {
         this.crtCount = crtCount;
         this.tlCount = tlCount;
+        this.data = data;
+    }
+
+    public int getCrtCount() {
+        return crtCount;
+    }
+
+    public void setCrtCount(int crtCount) {
+        this.crtCount = crtCount;
+    }
+
+    public int getTlCount() {
+        return tlCount;
+    }
+
+    public void setTlCount(int tlCount) {
+        this.tlCount = tlCount;
+    }
+
+    public byte[] getData() {
+        return data;
+    }
+
+    public void setData(byte[] data) {
         this.data = data;
     }
 }

@@ -7,8 +7,8 @@ import java.io.UnsupportedEncodingException;
 /**
  * 字节转换大端工具类
  *
- * @author mhuang
- * @since 1.0.0
+ * @author  mhuang
+ * @since  1.0.0
  */
 public class TypeConvert {
 
@@ -36,7 +36,7 @@ public class TypeConvert {
      * long转数组
      *
      * @param nData     Long值
-     * @param vBytes   byte数组
+     * @param vBytes    byte数组
      * @param nBeginPos 转换的下标
      * @param nBytes    转换的长度
      */
@@ -66,7 +66,7 @@ public class TypeConvert {
      * @return 返回对应的byte数组
      */
     public static byte[] stringToByteArray(String sValue) {
-        int nBytes = 0;
+        int nBytes;
         try {
             nBytes = sValue.getBytes("GBK").length;
         } catch (UnsupportedEncodingException e) {

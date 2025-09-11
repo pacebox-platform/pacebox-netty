@@ -1,8 +1,6 @@
 package tech.mhuang.pacebox.netty.cache;
 
-import lombok.Data;
 
-@Data
 class CacheKey {
 
     private String channelId = "";
@@ -35,6 +33,22 @@ class CacheKey {
 
     public CacheKey(String channelId, int msgId) {
         this.channelId = channelId;
+        this.msgId = msgId;
+    }
+
+    public String getChannelId() {
+        return channelId;
+    }
+
+    public void setChannelId(String channelId) {
+        this.channelId = channelId;
+    }
+
+    public int getMsgId() {
+        return msgId;
+    }
+
+    public void setMsgId(int msgId) {
         this.msgId = msgId;
     }
 }
