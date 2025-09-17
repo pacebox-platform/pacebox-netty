@@ -3,19 +3,19 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-netty</artifactId>
-    <version>1.0.4-jdk24</version>
+    <version>1.0.0-jdk25</version>
     <packaging>jar</packaging>
     <name>netty tool</name>
     <url>https://gitee.com/pacebox/pacebox-netty.git</url>
     <description>netty plugin</description>
     <properties>
-        <maven.compiler.source>24</maven.compiler.source>
-        <maven.compiler.target>24</maven.compiler.target>
-        <java.version>24</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <java.version>25</java.version>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <pacebox.core.version>1.1.11-jdk24</pacebox.core.version>
-        <netty-version>4.2.1.Final</netty-version>
+        <pacebox.core.version>1.0.0-jdk25</pacebox.core.version>
+        <netty-version>4.2.6.Final</netty-version>
     </properties>
     <dependencies>
         <dependency>
